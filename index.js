@@ -603,11 +603,27 @@ function findUserWithMostBookings() {}
 
 // CHALLENGE 13: Find bookings between specific dates
 // RESTRICTION use Only for, while, and standard logic.
-function filterBookingsByDate(startDate, endDate) {}
+function filterBookingsByDate(startDate, endDate) {
+    let results = [];
+    let start = new Date(startDate);
+    let end = new Date(endDate);
+
+    for (let i = 0; i < spaceData.bookings.length; i++) {
+        let travel = new Date(spaceData.bookings[i].travelDate);
+        if (travel >= start && travel <= end) {
+            results.push(spaceData.bookings[i]);
+        }
+    }
+    return results;
+}
 
 // CHALLENGE 14: Get a list of all passenger names from all bookings
 // NO RESTRICTION You are encouraged to use map, filter, reduce, and Object.keys/Object.values/Object.entries where appropriate.
-function getAllPassengerNames() {}
+function getAllPassengerNames() {
+    return spaceData.bookings.flatMap(booking => booking.passengers.map(p => p.name));
+}
+
+console.log(getAllPassengerNames());
 
 // CHALLENGE 15: Add a new booking with proper validation
 // RESTRICTION use Only for, while, and standard logic.
