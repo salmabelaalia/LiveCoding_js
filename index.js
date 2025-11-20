@@ -526,11 +526,11 @@ console.log(countTotalPassengers());
 // CHALLENGE 7: Group bookings by their status (confirmed, pending, etc.)
 // NO RESTRICTION You are encouraged to use map, filter, reduce, and Object.keys/Object.values/Object.entries where appropriate.
 function groupBookingsByStatus() {
-    // We want an object that looks like:
-    // {
-    //   confirmed: [booking1, booking2...],
-    //   pending: [booking3...]
-    // }
+  // We want an object that looks like:
+  // {
+  //   confirmed: [booking1, booking2...],
+  //   pending: [booking3...]
+  // }
 }
 
 // CHALLENGE 8: Find the most expensive booking
@@ -567,13 +567,13 @@ console.log(getBookingSummary());
 // CHALLENGE 10: Update a booking's status
 // RESTRICTION use Only for, while, and standard logic.
 function updateBookingStatus(bookingId, newStatus) {
-    for (let i = 0; i < spaceData.bookings.length; i++) {
-        if (spaceData.bookings[i].id === bookingId) {
-            spaceData.bookings[i].status = newStatus;
-            return spaceData.bookings[i];
-        }
+  for (let i = 0; i < spaceData.bookings.length; i++) {
+    if (spaceData.bookings[i].id === bookingId) {
+      spaceData.bookings[i].status = newStatus;
+      return spaceData.bookings[i];
     }
-    return null;
+  }
+  return null;
 }
 
 console.log(updateBookingStatus("BK007", "confirmed"));
@@ -583,7 +583,19 @@ console.log(updateBookingStatus("BK007", "confirmed"));
 function calculateRevenueByDestination() {
   // We want an object that shows total revenue for each destination:
   // { 'Moon Base Alpha': 195000, 'Mars Colony One': 250000 }
+  let revenue = {};
+  for (let i = 0; i < spaceData.bookings.length; i++) {
+    let dest = spaceData.bookings[i].destination;
+    if (!revenue[dest]) 
+    {
+        revenue[dest] = 0;
+    }
+    revenue[dest] += spaceData.bookings[i].totalPrice;
+  }
+  return revenue;
 }
+
+console.log(calculateRevenueByDestination());
 
 // CHALLENGE 12: Find which user has made the most bookings
 // NO RESTRICTION You are encouraged to use map, filter, reduce, and Object.keys/Object.values/Object.entries where appropriate.
